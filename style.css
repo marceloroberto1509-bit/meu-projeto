@@ -1,0 +1,195 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial,sans-serif;
+    margin: 0;
+}
+
+/*topo*/
+
+.topo {
+background: #222;
+color: white;
+padding: 15px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+/*menu*/
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+/* botão hamburguer*/
+
+.menu-icon {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* esconde checkbox*/
+
+#menu-toggle {
+    display: none;
+}
+
+/* conteúdo */
+
+main {
+    padding: 20px;
+    text-align: center;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+/* responsivo*/
+
+@media (max-width: 768px) {
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        background: #333;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    .menu a{
+        padding: 15px;
+        border-top: 1px solid #444;
+        margin: 0;
+    }
+
+    #menu-toggle: checked + .menu-icon + .menu {
+        display: flex;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+}
+/* banner */
+
+.banner {
+    background-image: url("images/banner.jpg");
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-shadow: 1px 1px 5px black;
+    animation: fadeIn 1.5s ease;
+}
+
+/*cards*/
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 250px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    overflow: hidden;
+    text-align: center;
+    
+    transform: 0.3s ease;
+}
+.card: hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px  rgba(0,0,0,0.3);
+}
+
+.card img {
+width: 100%;
+height: 160px;
+object-fit: cover;
+}
+
+.card h3 {
+    margin: 10px 0;
+}
+
+.card p {
+    padding: 0 10px 15px;
+}
+/*FROMULÁRIO*/
+
+.form-contato {
+    max-width: 400px;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-contato input,
+.form-contato textarea {
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+.form-contato textarea {
+    height: 120px;
+    resize: none;
+}
+.form-contato button {
+    padding: 12px;
+    border: none;
+    background: #222;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.form-contato button:hover{
+    background: #444;
+}
+@keyframes fadeIn {
+    From {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+button {
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
